@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>notepad</title>
+</head>
+<style type="text/css">
+ol,ul{
+display:block;
+list-style-type:none;
+margin:3px;
+}
+</style><body>
+<div>&lt;!DOCTYPE html&gt;<br>
+&lt;html lang="zh-CN"&gt;<br>
+&lt;head&gt;<br>
+&nbsp; &lt;meta charset="UTF-8"&gt;<br>
+&nbsp; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br>
+&nbsp; &lt;title&gt;Niutiandi &#23548;&#33322; | &#39640;&#25928;&#23454;&#29992;&lt;/title&gt;<br>
+&nbsp; &lt;!-- &#24341;&#20837;&#22270;&#26631;&#24211;&#65292;&#22686;&#21152;&#39640;&#31471;&#24863; --&gt;<br>
+&nbsp; &lt;link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;<br>
+&nbsp; &lt;style&gt;<br>
+&nbsp;&nbsp;&nbsp; * {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-sizing: border-box;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-family: 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; scroll-behavior: smooth; /* &#39029;&#38754;&#28378;&#21160;&#24179;&#28369;&#21160;&#30011; */<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; body {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(180deg, #f5f7fa 0%, #e4eaf5 100%);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #222;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; min-height: 100vh;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; flex-direction: column;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#39030;&#37096;&#23548;&#33322;&#26639; - &#31896;&#24615;+&#28176;&#21464;+&#38452;&#24433; */<br>
+&nbsp;&nbsp;&nbsp; .top-nav {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: white;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 15px 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-align: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 18px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-weight: 500;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: sticky;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; top: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; z-index: 999;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 2px 15px rgba(0,0,0,0.1);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; letter-spacing: 1px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .top-nav i {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-right: 10px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #38bdf8;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#25628;&#32034;&#26694; - &#28176;&#21464;+&#21457;&#20809;+&#32858;&#28966;&#21160;&#30011; */<br>
+&nbsp;&nbsp;&nbsp; .search-container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 50px auto 40px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 90%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; max-width: 700px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: relative;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .search-input {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 100%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 18px 25px 18px 60px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 50px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 5px 25px rgba(0,0,0,0.08);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; outline: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: all 0.3s ease;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: white;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .search-input:focus {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 8px 30px rgba(56,189,248,0.2), 0 0 0 3px rgba(56,189,248,0.1);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transform: translateY(-2px);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .search-icon {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: absolute;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; left: 25px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; top: 50%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transform: translateY(-50%);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #666;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 20px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#23548;&#33322;&#20998;&#31867;&#26631;&#39064; - &#28176;&#21464;&#25991;&#23383;+&#19979;&#21010;&#32447;&#21160;&#30011; */<br>
+&nbsp;&nbsp;&nbsp; .category-title {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 90%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; max-width: 1000px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0 auto 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding-left: 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-weight: 600;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #2c3e50;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: relative;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .category-title::after {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; content: '';<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: absolute;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; left: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bottom: -8px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 40px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; height: 3px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(90deg, #38bdf8, #2980b9);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 3px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: width 0.3s ease;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .category-title:hover::after {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 80px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .category-title i {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-right: 10px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #38bdf8;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#23548;&#33322;&#23481;&#22120; - &#33258;&#36866;&#24212;&#32593;&#26684; */<br>
+&nbsp;&nbsp;&nbsp; .nav-container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 90%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; max-width: 1000px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0 auto 40px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; flex: 1;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-grid {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: grid;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 20px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#23548;&#33322;&#21345;&#29255; - &#24748;&#28014;&#19978;&#28014;+&#38452;&#24433;+&#28176;&#21464;&#36793;&#26694;&#21160;&#30011; */<br>
+&nbsp;&nbsp;&nbsp; .nav-card {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: white;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 28px 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-align: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 3px 15px rgba(0,0,0,0.05);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: all 0.4s ease;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #222;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: 2px solid transparent;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background-clip: padding-box;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: relative;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; overflow: hidden;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#21345;&#29255;&#28176;&#21464;&#36793;&#26694;&#25928;&#26524; */<br>
+&nbsp;&nbsp;&nbsp; .nav-card::before {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; content: '';<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: absolute;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; top: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; left: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; right: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bottom: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 18px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 2px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(90deg, #38bdf8, #2980b9);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -webkit-mask: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linear-gradient(#fff 0 0) content-box, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; linear-gradient(#fff 0 0);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -webkit-mask-composite: xor;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mask-composite: exclude;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; opacity: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: opacity 0.4s ease;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card:hover {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transform: translateY(-8px);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 15px 30px rgba(56,189,248,0.15);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card:hover::before {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; opacity: 1;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card i {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 32px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #38bdf8;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: all 0.3s ease;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card:hover i {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transform: scale(1.2);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #2980b9;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card h3 {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 10px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #2c3e50;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 18px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .nav-card p {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 13px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #666;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; line-height: 1.5;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#24213;&#37096; - &#28176;&#21464;+&#20869;&#36793;&#36317;&#20248;&#21270; */<br>
+&nbsp;&nbsp;&nbsp; footer {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: rgba(255,255,255,0.9);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-align: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 30px 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 -2px 15px rgba(0,0,0,0.1);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-top: auto;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; footer a {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #38bdf8;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: color 0.3s ease;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; footer a:hover {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #81cff5;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-decoration: underline;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .footer-contact {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 10px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .footer-copyright {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 13px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: rgba(255,255,255,0.7);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#22238;&#21040;&#39030;&#37096;&#25353;&#38062; - &#22266;&#23450;+&#21160;&#30011; */<br>
+&nbsp;&nbsp;&nbsp; .back-to-top {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; position: fixed;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bottom: 30px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; right: 30px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 50px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; height: 50px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 50%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #38bdf8;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: white;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; align-items: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; justify-content: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 3px 15px rgba(56,189,248,0.3);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; opacity: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; visibility: hidden;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transition: all 0.3s ease;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; z-index: 998;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .back-to-top.show {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; opacity: 1;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; visibility: visible;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .back-to-top:hover {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #2980b9;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; transform: scale(1.1);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; /* &#21709;&#24212;&#24335;&#36866;&#37197; - &#25163;&#26426;&#31471;&#20248;&#21270; */<br>
+&nbsp;&nbsp;&nbsp; @media (max-width: 768px) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .top-nav {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .search-container {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 30px auto 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .search-input {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 15px 20px 15px 50px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .nav-grid {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .nav-card {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 20px 15px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .nav-card i {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 28px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 10px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .nav-card h3 {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .back-to-top {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 45px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; height: 45px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 18px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bottom: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; right: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp; &lt;/style&gt;<br>
+&lt;/head&gt;<br>
+<br>
+&lt;body&gt;<br>
+&nbsp; &lt;!-- &#39030;&#37096;&#23548;&#33322;&#26639; --&gt;<br>
+&nbsp; &lt;div class="top-nav"&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-compass-drafting"&gt;&lt;/i&gt;Niutiandi &#19987;&#23646;&#23548;&#33322;<br>
+&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp; &lt;!-- &#25628;&#32034;&#26694; --&gt;<br>
+&nbsp; &lt;div class="search-container"&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-search search-icon"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;input type="text" class="search-input" placeholder="&#36755;&#20837;&#20851;&#38190;&#35789;/&#32593;&#22336;&#65292;&#22238;&#36710;&#25628;&#32034;..." id="searchInput"&gt;<br>
+&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp; &lt;!-- &#23548;&#33322;&#20998;&#31867;1&#65306;&#36164;&#28304;&#31449;&#28857; --&gt;<br>
+&nbsp; &lt;div class="nav-container"&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;h2 class="category-title"&gt;&lt;i class="fas fa-cloud"&gt;&lt;/i&gt;&#36164;&#28304;&#31449;&#28857;&lt;/h2&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;div class="nav-grid"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="https://jianhancloud.cn/jingling/daohang.html" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-elf"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;&#31934;&#28789;&#36164;&#28304;&#24211;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;&#36719;&#20214;/&#36164;&#28304;/&#24037;&#20855;&#21512;&#38598;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="http://889399.xyz/" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-download"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;&#22696;&#26216;&#36164;&#28304;&#24211;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;&#30772;&#35299;&#36719;&#20214;/&#23454;&#29992;&#24037;&#20855;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="91acg.ffy.mom" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-book"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;91ACG&#36164;&#28304;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;ACG&#19987;&#23646;&#36164;&#28304;&#31449;&#28857;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp; &lt;!-- &#23548;&#33322;&#20998;&#31867;2&#65306;ACG/&#36259;&#21619;&#31449;&#28857; --&gt;<br>
+&nbsp; &lt;div class="nav-container"&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;h2 class="category-title"&gt;&lt;i class="fas fa-gamepad"&gt;&lt;/i&gt;ACG/&#36259;&#21619;&lt;/h2&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;div class="nav-grid"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="https://itch.io/games/tag-adult?page=1" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-gamepad-modern"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;Itch.io&#25104;&#20154;&#28216;&#25103;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;&#28023;&#22806;&#25104;&#20154;&#28216;&#25103;&#21512;&#38598;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="http://bdacg.i20.icu/xm.php" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-film"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;BDACG&#36164;&#28304;&#31449;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;ACG&#30456;&#20851;&#36164;&#28304;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;a href="http://bdacg.i20.icu/http://bdpan.9i0.fun/" class="nav-card" target="_blank" rel="noopener"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;i class="fas fa-cloud-download"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;h3&gt;BD&#30424;&#36164;&#28304;&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;&#32593;&#30424;&#36164;&#28304;&#20998;&#20139;&lt;/p&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp; &lt;!-- &#22238;&#21040;&#39030;&#37096;&#25353;&#38062; --&gt;<br>
+&nbsp; &lt;a href="#" class="back-to-top" id="backToTop"&gt;&lt;i class="fas fa-arrow-up"&gt;&lt;/i&gt;&lt;/a&gt;<br>
+<br>
+&nbsp; &lt;!-- &#24213;&#37096; --&gt;<br>
+&nbsp; &lt;footer&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;div class="footer-contact"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#32852;&#31995;&#25105;&#65306;&lt;a href="mailto:3132094259@qq.com"&gt;3132094259@qq.com&lt;/a&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;div class="footer-copyright"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#169; 2026 Niutiandi Navigation | &#25152;&#26377;&#38142;&#25509;&#20165;&#20316;&#23548;&#33322;&#65292;&#20869;&#23481;&#24402;&#21407;&#31449;&#25152;&#26377;<br>
+&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp; &lt;/footer&gt;<br>
+<br>
+&nbsp; &lt;script&gt;<br>
+&nbsp;&nbsp;&nbsp; // 1. &#25628;&#32034;&#21151;&#33021;&#65306;&#22238;&#36710;&#30334;&#24230;&#25628;&#32034;&#65292;&#25903;&#25345;&#30452;&#25509;&#36755;&#20837;&#32593;&#22336;&#36339;&#36716;<br>
+&nbsp;&nbsp;&nbsp; const searchInput = document.getElementById('searchInput');<br>
+&nbsp;&nbsp;&nbsp; searchInput.addEventListener('keydown', function(e) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (e.key === 'Enter' &amp;&amp; this.value.trim() !== '') {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; const val = this.value.trim();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // &#21028;&#26029;&#26159;&#21542;&#26159;&#32593;&#22336;&#65288;&#21547;http/https/wwww&#65289;&#65292;&#26159;&#21017;&#30452;&#25509;&#36339;&#36716;&#65292;&#21542;&#21017;&#30334;&#24230;&#25628;&#32034;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (val.includes('http://') || val.includes('https://') || val.includes('www.')) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.open(val, '_blank', 'noopener');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; } else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.open('https://www.baidu.com/s?wd=' + encodeURIComponent(val), '_blank', 'noopener');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this.value = ''; // &#28165;&#31354;&#36755;&#20837;&#26694;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; });<br>
+<br>
+&nbsp;&nbsp;&nbsp; // 2. &#22238;&#21040;&#39030;&#37096;&#25353;&#38062;&#65306;&#28378;&#21160;&#26174;&#31034;/&#38544;&#34255;&#65292;&#28857;&#20987;&#24179;&#28369;&#22238;&#21040;&#39030;&#37096;<br>
+&nbsp;&nbsp;&nbsp; const backToTop = document.getElementById('backToTop');<br>
+&nbsp;&nbsp;&nbsp; window.addEventListener('scroll', function() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // &#28378;&#21160;&#36229;&#36807;300px&#26174;&#31034;&#25353;&#38062;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (window.scrollY &gt; 300) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; backToTop.classList.add('show');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; } else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; backToTop.classList.remove('show');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; });<br>
+<br>
+&nbsp;&nbsp;&nbsp; // 3. &#21345;&#29255;&#28857;&#20987;&#38450;&#25238;&#65288;&#38450;&#27490;&#37325;&#22797;&#28857;&#20987;&#65289;<br>
+&nbsp;&nbsp;&nbsp; const navCards = document.querySelectorAll('.nav-card');<br>
+&nbsp;&nbsp;&nbsp; navCards.forEach(card =&gt; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; let isClicking = false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; card.addEventListener('click', function(e) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (isClicking) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; e.preventDefault();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; isClicking = true;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; setTimeout(() =&gt; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; isClicking = false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }, 500);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; });<br>
+&nbsp;&nbsp;&nbsp; });<br>
+<br>
+&nbsp;&nbsp;&nbsp; // 4. &#39029;&#38754;&#21152;&#36733;&#23436;&#25104;&#21160;&#30011;&#65306;&#25152;&#26377;&#21345;&#29255;&#28176;&#20837;<br>
+&nbsp;&nbsp;&nbsp; window.addEventListener('load', function() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; const cards = document.querySelectorAll('.nav-card');<br>
+&nbsp;&nbsp; </div>
+</body>
+</html>
